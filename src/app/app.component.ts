@@ -239,7 +239,10 @@ export class AppComponent {
     // is App
     const { appTheme } = settings()
     if (appTheme !== 'Current' && isMobile()) {
-      if (location.href.includes('system')) {
+      if (
+        location.href.includes('system') ||
+        location.href.includes('/share')
+      ) {
         return
       }
 

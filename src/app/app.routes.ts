@@ -43,6 +43,10 @@ export const routes: Routes = [
     data: {},
   },
   {
+    path: 'share',
+    loadComponent: () => import('src/view/share/index.component'),
+  },
+  {
     path: 'system',
     loadComponent: () => import('src/view/system/index.component'),
     children: [
