@@ -344,6 +344,21 @@ const english: Record<string, any> = {
   _carousel: 'Carousel',
   _addHoliday: 'Select the festival to add',
   _getHoliday: 'Get holiday',
+  _shareAddTitle: 'Add website',
+  _shareNoLogin:
+    'Please log in to the admin first. You will come back here after login and the shared URL is kept.',
+  _shareGoLogin: 'Log in',
+  _shareCategory: 'Category',
+  _shareSelectCategory: 'Select a category',
+  _shareInvalidUrl: 'Please enter a valid URL (http/https)',
+  _shareRepeat: 'This URL already exists in: ',
+  _shareStillAdd: 'Add anyway',
+  _shareSave: 'Save',
+  _shareSaved: 'Saved, syncing and building...',
+  _shareSaveFail:
+    'Saved locally, sync failed. Retry later with Sync on the home page',
+  _shareFetching: 'Fetching site info...',
+  _shareBackHome: 'Back to home',
 }
 
 export default english

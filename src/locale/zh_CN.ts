@@ -331,6 +331,20 @@ const zhCN: Record<string, any> = {
   _carousel: '走马灯',
   _addHoliday: '选择要添加的节日',
   _getHoliday: '获取节日',
+  _shareAddTitle: '收录网址',
+  _shareNoLogin:
+    '收录需要先登录后台，登录后会自动回到本页，分享的网址不会丢失。',
+  _shareGoLogin: '登录后台',
+  _shareCategory: '分类',
+  _shareSelectCategory: '请选择分类',
+  _shareInvalidUrl: '请输入有效的网址（http/https）',
+  _shareRepeat: '该网址已收录于：',
+  _shareStillAdd: '仍然添加',
+  _shareSave: '保存收录',
+  _shareSaved: '已收录，正在同步构建，稍后刷新可见',
+  _shareSaveFail: '已保存在本机，同步到仓库失败，可稍后在首页「同步」重试',
+  _shareFetching: '正在获取网站信息…',
+  _shareBackHome: '返回首页',
 }
 
 export default zhCN
