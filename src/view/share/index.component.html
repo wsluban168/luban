@@ -69,20 +69,86 @@
       <input nz-input [(ngModel)]="icon" placeholder="https://" />
     </label>
 
-    <div class="field">
-      <span>{{ $t('_shareCategory') }}</span>
-      <nz-select
-        [(ngModel)]="parentId"
-        nzShowSearch
-        [nzPlaceHolder]="$t('_shareSelectCategory')"
-        class="w-full"
-      >
-        <nz-option
-          *ngFor="let item of classOptions"
-          [nzValue]="item.id"
-          [nzLabel]="item.label"
-        ></nz-option>
-      </nz-select>
+    <div class="class-picker">
+      <div class="picker-head">{{ $t('_shareCategory') }}</div>
+
+      <ng-container *ngFor="let level of levels">
+        <div class="level" *ngIf="level === 0 || path[level - 1] != null">
+          <div class="level-label">
+            <span class="dot">{{ level + 1 }}</span>
+            {{ $t(levelLabels[level]) }}
+          </div>
+
+          <div class="new-row" *ngIf="creating === level; else pickTpl">
+            <input
+              #newInput
+              nz-input
+              enterkeyhint="done"
+              [placeholder]="$t('_shareNewClassPh')"
+              [(ngModel)]="newName"
+              (keyup.enter)="confirmCreate()"
+            />
+            <button nz-button nzType="primary" (click)="confirmCreate()">
+              {{ $t('_shareConfirm') }}
+            </button>
+            <button nz-button (click)="cancelCreate()">
+              {{ $t('_shareCancel') }}
+            </button>
+          </div>
+
+          <ng-template #pickTpl>
+            <nz-select
+              *ngIf="options[level].length; else emptyTpl"
+              class="w-full"
+              nzSize="large"
+              nzShowSearch
+              [nzFilterOption]="filterOption"
+              [nzPlaceHolder]="$t('_shareSelectCategory')"
+              [ngModel]="path[level]"
+              (ngModelChange)="onPick(level, $event)"
+              (nzOnSearch)="onSearch(level, $event)"
+            >
+              <nz-option
+                *ngFor="let o of options[level]; trackBy: trackById"
+                nzCustomContent
+                [nzValue]="o.id"
+                [nzLabel]="o.label"
+              >
+                {{ o.label }}
+                <span class="new-badge" *ngIf="o.isNew">{{
+                  $t('_shareNewBadge')
+                }}</span>
+              </nz-option>
+              <nz-option
+                nzCustomContent
+                [nzValue]="NEW_CLASS"
+                [nzLabel]="$t('_shareNewClass')"
+              >
+                <span class="new-option">{{ $t('_shareNewClass') }}</span>
+              </nz-option>
+            </nz-select>
+            <ng-template #emptyTpl>
+              <button
+                nz-button
+                nzType="dashed"
+                nzBlock
+                nzSize="large"
+                (click)="startCreate(level)"
+              >
+                {{ $t('_shareNewClass') }}
+              </button>
+              <div class="tip empty-tip">{{ $t('_shareEmptyLevel') }}</div>
+            </ng-template>
+          </ng-template>
+        </div>
+      </ng-container>
+
+      <div class="path-tip" *ngIf="path[2] != null">
+        {{ $t('_sharePathTip') }}<b>{{ pathLabels.join(' / ') }}</b>
+        <div *ngIf="hasNewInPath" class="new-tip">
+          {{ $t('_shareNewClassTip') }}
+        </div>
+      </div>
     </div>
 
     <button
