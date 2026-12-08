@@ -84,7 +84,8 @@ export class SearchComponent {
   }
 
   ngAfterViewInit() {
-    if (!this.isMobile) {
+    // ?focus=search 来自 PWA/App 快捷方式「搜索」
+    if (!this.isMobile || (queryString(false) as any).focus === 'search') {
       this.inputFocus()
     }
   }
