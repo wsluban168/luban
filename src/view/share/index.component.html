@@ -1,0 +1,108 @@
+<div class="share-page">
+  <div class="share-header">
+    <span class="back" (click)="goHome()">‹ {{ $t('_shareBackHome') }}</span>
+    <span class="title">{{ $t('_shareAddTitle') }}</span>
+  </div>
+
+  <div class="share-body">
+    <nz-alert
+      *ngIf="!isLogin"
+      nzType="info"
+      nzShowIcon
+      [nzMessage]="$t('_shareNoLogin')"
+      [nzAction]="loginAction"
+      class="mb"
+    ></nz-alert>
+    <ng-template #loginAction>
+      <button
+        nz-button
+        nzType="primary"
+        nzSize="small"
+        (click)="showLogin = true"
+      >
+        {{ $t('_shareGoLogin') }}
+      </button>
+    </ng-template>
+
+    <div class="preview">
+      <app-logo [src]="icon" [name]="title || url" [size]="44" [radius]="8" />
+      <div class="preview-text">
+        <div class="preview-title">{{ title || '—' }}</div>
+        <div class="preview-url">{{ url }}</div>
+      </div>
+    </div>
+
+    <label class="field">
+      <span>{{ $t('_link') }}</span>
+      <input
+        nz-input
+        type="url"
+        inputmode="url"
+        placeholder="https://"
+        [(ngModel)]="url"
+        (blur)="onUrlBlur()"
+      />
+    </label>
+    <div class="tip" *ngIf="getting">{{ $t('_shareFetching') }}</div>
+
+    <nz-alert
+      *ngIf="repeat"
+      nzType="warning"
+      nzShowIcon
+      [nzMessage]="$t('_shareRepeat') + repeat.breadcrumb"
+      [nzDescription]="repeat.name"
+      class="mb"
+    ></nz-alert>
+
+    <label class="field">
+      <span>{{ $t('_title') }}</span>
+      <input nz-input [(ngModel)]="title" />
+    </label>
+
+    <label class="field">
+      <span>{{ $t('_desc') }}</span>
+      <textarea nz-input rows="3" [(ngModel)]="desc"></textarea>
+    </label>
+
+    <label class="field">
+      <span>{{ $t('_icon') }}</span>
+      <input nz-input [(ngModel)]="icon" placeholder="https://" />
+    </label>
+
+    <div class="field">
+      <span>{{ $t('_shareCategory') }}</span>
+      <nz-select
+        [(ngModel)]="parentId"
+        nzShowSearch
+        [nzPlaceHolder]="$t('_shareSelectCategory')"
+        class="w-full"
+      >
+        <nz-option
+          *ngFor="let item of classOptions"
+          [nzValue]="item.id"
+          [nzLabel]="item.label"
+        ></nz-option>
+      </nz-select>
+    </div>
+
+    <button
+      nz-button
+      nzType="primary"
+      nzBlock
+      nzSize="large"
+      [nzLoading]="submitting"
+      [disabled]="getting"
+      (click)="handleSave()"
+    >
+      {{
+        isLogin
+          ? repeat
+            ? $t('_shareStillAdd')
+            : $t('_shareSave')
+          : $t('_shareGoLogin')
+      }}
+    </button>
+  </div>
+</div>
+
+<app-login *ngIf="showLogin" [visible]="showLogin"></app-login>
