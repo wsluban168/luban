@@ -345,6 +345,18 @@ const zhCN: Record<string, any> = {
   _shareSaveFail: '已保存在本机，同步到仓库失败，可稍后在首页「同步」重试',
   _shareFetching: '正在获取网站信息…',
   _shareBackHome: '返回首页',
+  _shareLevel1: '一级分类',
+  _shareLevel2: '二级分类',
+  _shareLevel3: '三级分类（网站放在这里）',
+  _shareNewClass: '+ 新建分类',
+  _shareNewClassPh: '输入新分类名称',
+  _shareNewBadge: '新建',
+  _shareConfirm: '确定',
+  _shareCancel: '取消',
+  _shareClassExists: '已有同名分类，已为你选中',
+  _shareEmptyLevel: '这一级还没有分类，请新建',
+  _sharePathTip: '网站将保存到：',
+  _shareNewClassTip: '新建的分类会和网站一起保存',
 }
 
 export default zhCN

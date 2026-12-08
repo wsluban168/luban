@@ -359,6 +359,18 @@ const english: Record<string, any> = {
     'Saved locally, sync failed. Retry later with Sync on the home page',
   _shareFetching: 'Fetching site info...',
   _shareBackHome: 'Back to home',
+  _shareLevel1: 'Level 1',
+  _shareLevel2: 'Level 2',
+  _shareLevel3: 'Level 3 (site goes here)',
+  _shareNewClass: '+ New category',
+  _shareNewClassPh: 'New category name',
+  _shareNewBadge: 'New',
+  _shareConfirm: 'OK',
+  _shareCancel: 'Cancel',
+  _shareClassExists: 'A category with this name exists, selected it',
+  _shareEmptyLevel: 'No categories here yet, create one',
+  _sharePathTip: 'Will be saved to: ',
+  _shareNewClassTip: 'New categories are saved together with the site',
 }
 
 export default english
