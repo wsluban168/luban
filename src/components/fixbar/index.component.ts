@@ -43,8 +43,7 @@ export class FixbarComponent {
   readonly isLogin = isLogin
   private scrollSubscription: Subscription | null = null
   readonly isSelfDevelop = isSelfDevelop
-  readonly isPwaMode =
-    (isPwaMode() || /; wv\)/.test(navigator.userAgent)) && window.__PWA_ENABLE__
+  readonly isPwaMode = isPwaMode() && window.__PWA_ENABLE__
   isDark: boolean = isDarkFn()
   isShowFace = true
   isShowTop = false
