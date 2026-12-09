@@ -86,22 +86,9 @@ export class AppComponent {
             (evt): evt is VersionReadyEvent => evt.type === 'VERSION_READY',
           ),
         )
-        .subscribe((evt) => {
-          this.swUpdate.activateUpdate()
-          this.modal.confirm({
-            nzTitle: `${$t('_avaUpdate')} ${evt.latestVersion.hash.slice(0, 10)}`,
-            nzContent: $t('_canNewVer'),
-            nzOkText: $t('_nowUpdate'),
-            nzCancelText: $t('_later'),
-            nzOnOk: async () => {
-              try {
-                await this.swUpdate.activateUpdate()
-                window.location.reload()
-              } catch (error) {
-                this.message.error(`${$t('_updateFailed')} ${error}`)
-              }
-            },
-          })
+        .subscribe(() => {
+          // 静默更新：后台激活新版本，下次打开时生效，不弹窗
+          this.swUpdate.activateUpdate().catch(() => {})
         })
     }
   }
