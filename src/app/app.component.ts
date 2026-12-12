@@ -195,7 +195,9 @@ export class AppComponent {
           }
         })
         .catch((e: any) => {
-          if (e.code !== 'ERR_NETWORK') {
+          // luban: 只在 token 确认无效时登出；超时/网络/限流保留登录
+          const status = e?.response?.status
+          if (status === 401 || e?.message === 'Bad credentials') {
             userLogout()
             setTimeout(() => {
               location.reload()
